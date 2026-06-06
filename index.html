@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peista Enterprises — Automotive & Industrial Supplies</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;1,9..40,300&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0c; --deep: #111116; --card: #16161e;
+    --border: #2a2a38; --gold: #f0b429; --gold-dim: #c8952a;
+    --red: #e63946; --white: #f5f4f0; --muted: #888899;
+    --radius: 12px; --transition: 0.28s cubic-bezier(0.4,0,0.2,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.6; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999; }
+  header { position: sticky; top: 0; z-index: 100; background: rgba(10,10,12,0.92); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); padding: 0 clamp(16px, 5vw, 48px); }
+  .header-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-mark { width: 38px; height: 38px; border-radius: 8px; background: var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--black); letter-spacing: 0; flex-shrink: 0; }
+  .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .logo-text strong { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.04em; color: var(--white); }
+  .logo-text span { font-size: 10px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
+  nav { display: flex; gap: 4px; }
+  nav a { padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 400; color: var(--muted); text-decoration: none; transition: var(--transition); white-space: nowrap; }
+  nav a:hover { color: var(--white); background: rgba(255,255,255,0.06); }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+  .btn-contact { padding: 8px 18px; border-radius: 8px; background: var(--gold); color: var(--black); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; border: none; text-decoration: none; transition: var(--transition); white-space: nowrap; }
+  .btn-contact:hover { background: #ffc947; transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: var(--transition); }
+  .hero { position: relative; overflow: hidden; padding: clamp(60px, 10vw, 100px) clamp(16px, 5vw, 48px); text-align: center; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(240,180,41,0.12) 0%, transparent 70%); }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 100px; border: 1px solid rgba(240,180,41,0.3); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; animation: fadeUp 0.6s ease both; }
+  .hero-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 2s ease infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+  .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(52px, 10vw, 100px); line-height: 0.9; letter-spacing: 0.02em; color: var(--white); animation: fadeUp 0.6s 0.1s ease both; }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero-sub { max-width: 560px; margin: 20px auto 0; color: var(--muted); font-size: 16px; font-weight: 300; animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-stats { display: flex; justify-content: center; gap: clamp(24px, 5vw, 64px); margin-top: clamp(32px, 5vw, 56px); animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-stat { text-align: center; }
+  .hero-stat-num { font-family: 'Bebas Neue', sans-serif; font-size: clamp(28px, 5vw, 40px); color: var(--gold); line-height: 1; }
+  .hero-stat-label { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* EAN BANNER */
+  .ean-banner { background: var(--deep); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 10px clamp(16px,5vw,48px); }
+  .ean-banner-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .ean-banner-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .ean-search { flex: 1; min-width: 180px; max-width: 320px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 6px; padding: 7px 12px; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 13px; outline: none; }
+  .ean-search::placeholder { color: var(--muted); }
+  .ean-search:focus { border-color: var(--gold); }
+  .ean-result { font-size: 12px; color: var(--gold); font-style: italic; }
+
+  .filter-section { padding: 0 clamp(16px, 5vw, 48px); margin-bottom: 8px; }
+  .filter-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 8px; overflow-x: auto; padding: 16px 0; scrollbar-width: none; }
+  .filter-inner::-webkit-scrollbar { display: none; }
+  .filter-chip { padding: 7px 18px; border-radius: 100px; white-space: nowrap; font-size: 13px; font-weight: 400; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; transition: var(--transition); flex-shrink: 0; }
+  .filter-chip:hover { border-color: var(--gold); color: var(--gold); }
+  .filter-chip.active { background: var(--gold); border-color: var(--gold); color: var(--black); font-weight: 600; }
+  .products-section { padding: 0 clamp(16px, 5vw, 48px) 80px; }
+  .products-inner { max-width: 1280px; margin: 0 auto; }
+  .section-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .product-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; cursor: pointer; transition: var(--transition); position: relative; animation: fadeUp 0.5s ease both; }
+  .product-card:hover { border-color: rgba(240,180,41,0.4); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(240,180,41,0.15); }
+  .card-image-wrap { position: relative; overflow: hidden; aspect-ratio: 1 / 1; background: #0e0e14; }
+  .card-image-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); display: block; }
+  .product-card:hover .card-image-wrap img { transform: scale(1.06); }
+  .card-badge { position: absolute; top: 10px; left: 10px; padding: 3px 10px; border-radius: 4px; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+  .badge-car-care { background: rgba(230,57,70,0.9); color: #fff; }
+  .badge-engine    { background: rgba(240,180,41,0.9); color: #000; }
+  .badge-electrical{ background: rgba(59,130,246,0.9); color: #fff; }
+  .badge-filters   { background: rgba(16,185,129,0.9); color: #fff; }
+  .badge-adhesives { background: rgba(139,92,246,0.9); color: #fff; }
+  .badge-fluids    { background: rgba(20,184,166,0.9); color: #fff; }
+  .badge-hardware  { background: rgba(245,158,11,0.9); color: #000; }
+  .card-ean { position: absolute; bottom: 8px; left: 8px; font-size: 9px; font-family: monospace; color: rgba(255,255,255,0.45); background: rgba(0,0,0,0.55); backdrop-filter: blur(6px); padding: 2px 6px; border-radius: 3px; }
+  .card-brand { position: absolute; bottom: 8px; right: 8px; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.5); background: rgba(0,0,0,0.55); backdrop-filter: blur(6px); padding: 3px 8px; border-radius: 4px; }
+  .card-body { padding: 16px; }
+  .card-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.02em; color: var(--white); line-height: 1.2; margin-bottom: 6px; }
+  .card-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+  .card-tag { font-size: 11px; padding: 3px 9px; border-radius: 4px; background: rgba(255,255,255,0.05); color: var(--muted); border: 1px solid var(--border); }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border); }
+  .card-sizes { font-size: 12px; color: var(--muted); }
+  .btn-enquire { padding: 7px 16px; border-radius: 6px; background: rgba(240,180,41,0.12); border: 1px solid rgba(240,180,41,0.3); color: var(--gold); font-size: 12px; font-weight: 600; cursor: pointer; transition: var(--transition); font-family: 'DM Sans', sans-serif; letter-spacing: 0.04em; }
+  .btn-enquire:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+  .contact-strip { background: var(--deep); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: clamp(32px, 5vw, 56px) clamp(16px, 5vw, 48px); }
+  .contact-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; }
+  .contact-heading { font-family: 'Bebas Neue', sans-serif; font-size: clamp(28px, 4vw, 44px); line-height: 1; color: var(--white); }
+  .contact-heading em { font-style: normal; color: var(--gold); }
+  .contact-items { display: flex; flex-wrap: wrap; gap: 24px; }
+  .contact-item { display: flex; align-items: flex-start; gap: 10px; }
+  .contact-icon { width: 36px; height: 36px; border-radius: 8px; background: rgba(240,180,41,0.1); border: 1px solid rgba(240,180,41,0.25); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .contact-info { line-height: 1.3; }
+  .contact-info strong { font-size: 13px; color: var(--white); display: block; }
+  .contact-info span { font-size: 12px; color: var(--muted); }
+  footer { padding: clamp(24px, 4vw, 40px) clamp(16px, 5vw, 48px); text-align: center; }
+  footer p { font-size: 12px; color: var(--muted); letter-spacing: 0.05em; }
+  footer a { color: var(--gold); text-decoration: none; }
+  .modal-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal { background: var(--card); border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; transform: translateY(20px); transition: transform 0.25s ease; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-header { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: var(--card); border-bottom: 1px solid var(--border); }
+  .modal-header h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.02em; }
+  .modal-close { width: 32px; height: 32px; border-radius: 6px; background: rgba(255,255,255,0.06); border: none; color: var(--muted); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+  .modal-close:hover { background: rgba(255,255,255,0.12); color: var(--white); }
+  .modal-body { padding: 20px; }
+  .modal-img-wrap { border-radius: 10px; overflow: hidden; margin-bottom: 20px; background: #0e0e14; max-height: 380px; }
+  .modal-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .modal-features { margin: 16px 0; }
+  .modal-features h3 { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .feature-list { display: flex; flex-direction: column; gap: 8px; }
+  .feature-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; }
+  .feature-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; margin-top: 6px; }
+  .feature-item p { font-size: 13px; color: var(--muted); }
+  .feature-item strong { color: var(--white); display: block; font-size: 14px; }
+  @media (max-width: 768px) {
+    nav { display: none; }
+    .hamburger { display: flex; }
+    .products-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+    .card-title { font-size: 15px; }
+    .card-body { padding: 12px; }
+    .hero-stats { gap: 20px; }
+  }
+  @media (max-width: 480px) {
+    .products-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card-desc { display: none; }
+    .card-tags { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">PE</div>
+      <div class="logo-text">
+        <strong>Peista Enterprises</strong>
+        <span>Bulawayo &amp; Harare, Zimbabwe</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#car-care">Car Care</a>
+      <a href="#engine">Engine</a>
+      <a href="#filters">Filters</a>
+      <a href="#electrical">Electrical</a>
+      <a href="#hardware">Hardware</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn-contact" href="tel:0778871525">📞 Call Us</a>
+    </div>
+    <button class="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">Bulawayo &amp; Harare's Trusted Auto Parts Supplier</div>
+  <h1>Keep Your<br><em>Engine Running</em><br>Strong</h1>
+  <p class="hero-sub">Premium automotive and industrial supplies for professionals and enthusiasts. Genuine brands, expert knowledge, across Zimbabwe.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">60+</div><div class="hero-stat-label">Years Experience</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">20+</div><div class="hero-stat-label">Top Brands</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">35+</div><div class="hero-stat-label">Products</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">100%</div><div class="hero-stat-label">Genuine</div></div>
+  </div>
+</section>
+
+<!-- EAN LOOKUP BAR -->
+<div class="ean-banner">
+  <div class="ean-banner-inner">
+    <span class="ean-banner-label">🔍 EAN Lookup</span>
+    <input class="ean-search" type="text" placeholder="Enter EAN code e.g. 6006100101…" oninput="lookupEAN(this.value)" maxlength="14">
+    <span class="ean-result" id="eanResult"></span>
+  </div>
+</div>
+
+<section class="filter-section">
+  <div class="filter-inner">
+    <button class="filter-chip active" onclick="filterProducts('all', this)">All Products</button>
+    <button class="filter-chip" onclick="filterProducts('car-care', this)">🚗 Car Care &amp; Polish</button>
+    <button class="filter-chip" onclick="filterProducts('engine', this)">⚙️ Engine &amp; Fluids</button>
+    <button class="filter-chip" onclick="filterProducts('filters', this)">🔧 Filters &amp; Brakes</button>
+    <button class="filter-chip" onclick="filterProducts('electrical', this)">💡 Electrical &amp; Lighting</button>
+    <button class="filter-chip" onclick="filterProducts('adhesives', this)">🔩 Adhesives</button>
+    <button class="filter-chip" onclick="filterProducts('hardware', this)">🛠️ Hardware &amp; Parts</button>
+  </div>
+</section>
+
+<section class="products-section">
+  <div class="products-inner">
+    <div class="section-label" id="product-count">35 Products Available</div>
+    <div class="products-grid" id="productsGrid">
+
+      <!-- ═══════════════ CAR CARE ═══════════════ -->
+
+      <div class="product-card" data-category="car-care" onclick="openModal('6006100101')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-car-care">Car Care</span>
+          <span class="card-ean">EAN 6006100101</span>
+          <span class="card-brand">Shield</span>
+          <img src="uploads/6006100101.jpg" alt="Shield Miraplate Liquid Car Polish" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Shield Miraplate Liquid Car Polish</div>
+          <div class="card-desc">Dazzling depth of colour with high-gloss finish and UV ray protection for all paint surfaces.</div>
+          <div class="card-tags"><span class="card-tag">High Gloss</span><span class="card-tag">UV Protection</span><span class="card-tag">Non-Streak</span></div>
+          <div class="card-footer"><span class="card-sizes">500 ml</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="car-care" onclick="openModal('6006100102')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-car-care">Car Care</span>
+          <span class="card-ean">EAN 6006100102</span>
+          <span class="card-brand">Shield</span>
+          <img src="uploads/6006100102.jpg" alt="Shield Sheen X-Treme" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Shield Sheen X-Treme Spray</div>
+          <div class="card-desc">Extra-value 750ml vinyl, plastic &amp; rubber care. Cleans, shines and protects with lasting results.</div>
+          <div class="card-tags"><span class="card-tag">Vinyl &amp; Rubber</span><span class="card-tag">750ml Extra Value</span></div>
+          <div class="card-footer"><span class="card-sizes">750 ml</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="car-care" onclick="openModal('6006100103')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-car-care">Car Care</span>
+          <span class="card-ean">EAN 6006100103</span>
+          <span class="card-brand">Shield</span>
+          <img src="uploads/6006100103.jpg" alt="Shield Sheen Multi-Purpose Spray" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Shield Sheen Multi-Purpose Spray</div>
+          <div class="card-desc">7 great fragrances — Fresh Start, Cherry, Apple, Musk, Island Coconut, Nu-Car. Cleans dashboards, tyres, trims.</div>
+          <div class="card-tags"><span class="card-tag">7 Fragrances</span><span class="card-tag">Dashboard</span><span class="card-tag">Tyres</span></div>
+          <div class="card-footer"><span class="card-sizes">300 ml</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="car-care" onclick="openModal('6006100104')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-car-care">Car Care</span>
+          <span class="card-ean">EAN 6006100104</span>
+          <span class="card-brand">Prime-Bond</span>
+          <img src="uploads/6006100104.jpg" alt="Prime-Bond Dashboard Interior Protect Shine" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Prime-Bond Dashboard Interior Protect Shine</div>
+          <div class="card-desc">Africa Day Special — 5 fragrances (Lemon, Strawberry, Ocean, Rose, Jasmine). UV &amp; dust protection for dash, tyres, leather and bumpers.</div>
+          <div class="card-tags"><span class="card-tag">5 Fragrances</span><span class="card-tag">UV &amp; Dust</span><span class="card-tag">Leather Safe</span></div>
+          <div class="card-footer"><span class="card-sizes">300 ml</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <!-- ═══════════════ ENGINE & FLUIDS ═══════════════ -->
+
+      <div class="product-card" data-category="engine" onclick="openModal('6006100201')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-engine">Engine</span>
+          <span class="card-ean">EAN 6006100201</span>
+          <span class="card-brand">EcoCool</span>
+          <img src="uploads/6006100201.jpg" alt="EcoCool Coolant" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">EcoCool RTU Coolant</div>
+          <div class="card-desc">Ready-to-use pre-mixed coolant in yellow, red &amp; green variants. No mixing — just pour and go. All-season formula.</div>
+          <div class="card-tags"><span class="card-tag">Ready-To-Use</span><span class="card-tag">All Season</span><span class="card-tag">Corrosion Guard</span></div>
+          <div class="card-footer"><span class="card-sizes">1L+</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="engine" onclick="openModal('6006100202')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-engine">Transmission</span>
+          <span class="card-ean">EAN 6006100202</span>
+          <span class="card-brand">FleetLine</span>
+          <img src="uploads/6006100202.jpg" alt="FleetLine CVT ATF" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">FleetLine CVT Automatic Transmission Fluid</div>
+          <div class="card-desc">Fully synthetic ATF with anti-shudder technology. ISO 9001:2015. Covers Nissan, Toyota, Honda CVT boxes.</div>
+          <div class="card-tags"><span class="card-tag">Fully Synthetic</span><span class="card-tag">Anti-Shudder</span><span class="card-tag">ISO 9001:2015</span></div>
+          <div class="card-footer"><span class="card-sizes">1L | 5L</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="engine" onclick="openModal('6006100203')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-engine">Degreaser</span>
+          <span class="card-ean">EAN 6006100203</span>
+          <span class="card-brand">Blixem</span>
+          <img src="uploads/6006100203.jpg" alt="Blixem Water-Based Degreaser" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Blixem Water-Based Degreaser</div>
+          <div class="card-desc">Instantly removes tough grease and oil from engines, machine parts and workshop floors. ISO 9001:2013 certified.</div>
+          <div class="card-tags"><span class="card-tag">Water-Based</span><span class="card-tag">Engine Safe</span><span class="card-tag">ISO 9001:2013</span></div>
+          <div class="card-footer"><span class="card-sizes">500ml | 1L | 5L</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="engine" onclick="openModal('6006100204')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-engine">Engine Oil</span>
+          <span class="card-ean">EAN 6006100204</span>
+          <span class="card-brand">Viking</span>
+          <img src="uploads/6006100204.jpg" alt="Viking 2-Stroke Oil" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Viking 2-Stroke Engine Oil</div>
+          <div class="card-desc">API TC certified high-performance oil for motorcycles, chainsaws &amp; portable power equipment. Low-smoke formula.</div>
+          <div class="card-tags"><span class="card-tag">API TC</span><span class="card-tag">Low Smoke</span><span class="card-tag">Motorcycles</span></div>
+          <div class="card-footer"><span class="card-sizes">200ml | 500ml</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="engine" onclick="openModal('6006100205')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-engine">Lubricant</span>
+          <span class="card-ean">EAN 6006100205</span>
+          <span class="card-brand">Castrol</span>
+          <img src="uploads/6006100205.jpg" alt="Castrol WB Grease" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Castrol WB Wheel Bearing Grease</div>
+          <div class="card-desc">Premium NLGI 3 wheel bearing grease for automotive, industrial and agricultural equipment. Water-resistant, wide temperature range.</div>
+          <div class="card-tags"><span class="card-tag">NLGI 3</span><span class="card-tag">Water Resistant</span><span class="card-tag">Multi-Purpose</span></div>
+          <div class="card-footer"><span class="card-sizes">500 g</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="engine" onclick="openModal('6006100206')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-fluids">Brake Fluid</span>
+          <span class="card-ean">EAN 6006100206</span>
+          <span class="card-brand">SABAC</span>
+          <img src="uploads/6006100206.jpg" alt="SABAC Brake Fluid DOT 3 &amp; 4" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">SABAC BrakeSafe Brake Fluid DOT 3 &amp; DOT 4</div>
+          <div class="card-desc">South African Brake Fluid &amp; Coolants (Pty) Ltd. High boiling point hydraulic brake &amp; clutch fluid. Available at wholesale.</div>
+          <div class="card-tags"><span class="card-tag">DOT 3</span><span class="card-tag">DOT 4</span><span class="card-tag">Wholesale Available</span></div>
+          <div class="card-footer"><span class="card-sizes">100ml | 500ml | 5L</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <!-- ═══════════════ FILTERS & BRAKES ═══════════════ -->
+
+      <div class="product-card" data-category="filters" onclick="openModal('6006100301')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-filters">Filters &amp; Brakes</span>
+          <span class="card-ean">EAN 6006100301</span>
+          <span class="card-brand">Best Partner</span>
+          <img src="uploads/6006100301.jpg" alt="Best Partner Filters" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Best Partner Filter &amp; Brake Range</div>
+          <div class="card-desc">Premium SA-engineered oil, air &amp; fuel filters, brake pads, discs and wiper blades for maximum performance.</div>
+          <div class="card-tags"><span class="card-tag">Oil Filters</span><span class="card-tag">Brake Pads</span><span class="card-tag">Wiper Blades</span></div>
+          <div class="card-footer"><span class="card-sizes">Multiple fitments</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="filters" onclick="openModal('6006100302')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-filters">Filters &amp; Brakes</span>
+          <span class="card-ean">EAN 6006100302</span>
+          <span class="card-brand">Best Partner</span>
+          <img src="uploads/6006100302.jpg" alt="Best Partner Air &amp; Fuel Filters" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Best Partner Air &amp; Fuel Filters</div>
+          <div class="card-desc">High-filtration-efficiency filters for longer engine life and superior protection — trusted across Southern Africa.</div>
+          <div class="card-tags"><span class="card-tag">Air Filters</span><span class="card-tag">Fuel Filters</span><span class="card-tag">Brake Discs</span></div>
+          <div class="card-footer"><span class="card-sizes">Wide range</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="filters" onclick="openModal('6006100303')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-filters">Oil Filters</span>
+          <span class="card-ean">EAN 6006100303</span>
+          <span class="card-brand">GUD</span>
+          <img src="uploads/6006100303a.jpg" alt="GUD Z226 Oil Filter" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">GUD Z226 Premium Oil Filter</div>
+          <div class="card-desc">Trusted since 1945. The Z226 series covers a huge range of Japanese, European and local vehicle models across Southern Africa.</div>
+          <div class="card-tags"><span class="card-tag">Since 1945</span><span class="card-tag">Z226 Series</span><span class="card-tag">High Efficiency</span></div>
+          <div class="card-footer"><span class="card-sizes">Multiple refs</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="filters" onclick="openModal('6006100303')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-filters">Oil Filters</span>
+          <span class="card-ean">EAN 6006100303</span>
+          <span class="card-brand">GUD</span>
+          <img src="uploads/6006100303b.jpg" alt="GUD Filters Range" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">GUD Filters — Full Range</div>
+          <div class="card-desc">80 years of South African engineering excellence. Benchmark performance for engine longevity and protection.</div>
+          <div class="card-tags"><span class="card-tag">Premium Quality</span><span class="card-tag">Engine Protection</span></div>
+          <div class="card-footer"><span class="card-sizes">Multiple refs</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <!-- ═══════════════ ELECTRICAL & LIGHTING ═══════════════ -->
+
+      <div class="product-card" data-category="electrical" onclick="openModal('6006100401')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-electrical">Lighting</span>
+          <span class="card-ean">EAN 6006100401</span>
+          <span class="card-brand">OSRAM</span>
+          <img src="uploads/6006100401a.jpg" alt="OSRAM H4/H7 Halogen Bulbs" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">OSRAM H4 / H7 Halogen Bulbs</div>
+          <div class="card-desc">100% genuine OSRAM original spare parts. H4 (12V 60/55W) &amp; H7 (12V 55W). Compatible with all H4 &amp; H7 vehicles.</div>
+          <div class="card-tags"><span class="card-tag">H4 60/55W</span><span class="card-tag">H7 55W</span><span class="card-tag">OEM Quality</span></div>
+          <div class="card-footer"><span class="card-sizes">H4 &amp; H7</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="electrical" onclick="openModal('6006100402')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-electrical">Lighting</span>
+          <span class="card-ean">EAN 6006100402</span>
+          <span class="card-brand">Peista</span>
+          <img src="uploads/6006100402.jpg" alt="Auto Lamp Bulbs" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Auto Lamp Bulbs — H41 / H45 / DG1034 / DG1073</div>
+          <div class="card-desc">Highest quality 12V and 24V auto lamp bulbs covering a wide range of vehicle applications. Sold in convenient blister packs.</div>
+          <div class="card-tags"><span class="card-tag">H41 12V</span><span class="card-tag">H45 24V</span><span class="card-tag">DG1034</span><span class="card-tag">DG1073</span></div>
+          <div class="card-footer"><span class="card-sizes">Pack of 10</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="electrical" onclick="openModal('6006100403')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-electrical">Switches</span>
+          <span class="card-ean">EAN 6006100403</span>
+          <span class="card-brand">Lucas</span>
+          <img src="uploads/6006100403.jpg" alt="Lucas Toggle Switch TS121" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Lucas TS121 Toggle Switch — 3 Way Metal</div>
+          <div class="card-desc">High-quality metal 3-way toggle switch. Durable, reliable, easy to install. OEM-grade part for automotive and workshop use.</div>
+          <div class="card-tags"><span class="card-tag">3-Way</span><span class="card-tag">Metal</span><span class="card-tag">TS121</span></div>
+          <div class="card-footer"><span class="card-sizes">Each</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="electrical" onclick="openModal('6006100404')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-electrical">Switches</span>
+          <span class="card-ean">EAN 6006100404</span>
+          <span class="card-brand">YC416</span>
+          <img src="uploads/6006100404.jpg" alt="Starter Button Metal Chrome" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Starter Button Metal — Chrome Finish</div>
+          <div class="card-desc">High-quality chrome finish starter button (YC416). Durable, long-lasting and smooth operation for all vehicle types.</div>
+          <div class="card-tags"><span class="card-tag">Chrome</span><span class="card-tag">YC416</span><span class="card-tag">Smooth Operation</span></div>
+          <div class="card-footer"><span class="card-sizes">Each</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="electrical" onclick="openModal('6006100405')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-electrical">Electrical</span>
+          <span class="card-ean">EAN 6006100405</span>
+          <span class="card-brand">Afrisol</span>
+          <img src="uploads/6006100405a.jpg" alt="Afrisol Soldering Wire" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Afrisol Resin Core Soldering Wire 250g</div>
+          <div class="card-desc">SABS-approved FLR.CS2 resin core solder wire. No extra flux needed. Ideal for PCB, wiring looms and electrical repairs.</div>
+          <div class="card-tags"><span class="card-tag">Resin Core</span><span class="card-tag">2mm × 250g</span><span class="card-tag">SABS Approved</span></div>
+          <div class="card-footer"><span class="card-sizes">250 g</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="electrical" onclick="openModal('6006100406')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-hardware">Battery</span>
+          <span class="card-ean">EAN 6006100406</span>
+          <span class="card-brand">Peista</span>
+          <img src="uploads/6006100406.jpg" alt="Heavy Duty Battery Terminals" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Heavy Duty Battery Terminals</div>
+          <div class="card-desc">Cast brass/bronze heavy-duty battery terminals with excellent conductivity. Universal fit — compatible with most battery types.</div>
+          <div class="card-tags"><span class="card-tag">Heavy Duty</span><span class="card-tag">Universal Fit</span><span class="card-tag">High Conductivity</span></div>
+          <div class="card-footer"><span class="card-sizes">Per pair/each</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="electrical" onclick="openModal('6006100407')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-hardware">Battery</span>
+          <span class="card-ean">EAN 6006100407</span>
+          <span class="card-brand">Peista</span>
+          <img src="uploads/6006100407.jpg" alt="Battery Hold Downs" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Adjustable Battery Hold Downs</div>
+          <div class="card-desc">High-quality metal battery hold-down clamps. Keeps battery firmly in place for all vehicle types. Strong, durable construction.</div>
+          <div class="card-tags"><span class="card-tag">Adjustable</span><span class="card-tag">Metal</span><span class="card-tag">Universal Fit</span></div>
+          <div class="card-footer"><span class="card-sizes">Each</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <!-- ═══════════════ ADHESIVES ═══════════════ -->
+
+      <div class="product-card" data-category="adhesives" onclick="openModal('6006100501')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-adhesives">Adhesive</span>
+          <span class="card-ean">EAN 6006100501</span>
+          <span class="card-brand">NASCA</span>
+          <img src="uploads/6006100501a.jpg" alt="NASCA Epoxy Steel" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">NASCA Epoxy Steel Adhesive</div>
+          <div class="card-desc">4-minute fast-curing heavy-duty epoxy. Bonds plastic, ceramic, metal, wood, tile and PVC. Industrial, automotive &amp; household use.</div>
+          <div class="card-tags"><span class="card-tag">4 Min Cure</span><span class="card-tag">Heavy Duty</span><span class="card-tag">6 Materials</span></div>
+          <div class="card-footer"><span class="card-sizes">57g (2×28.35g)</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="adhesives" onclick="openModal('6006100501')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-adhesives">Adhesive</span>
+          <span class="card-ean">EAN 6006100501</span>
+          <span class="card-brand">NASCA</span>
+          <img src="uploads/6006100501b.jpg" alt="NASCA Epoxy Steel" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">NASCA Epoxy Steel — Premium Adhesion</div>
+          <div class="card-desc">Two-part hardener + resin system. Structural-grade bond that withstands vibration and stress. Performance adhesion certified.</div>
+          <div class="card-tags"><span class="card-tag">Hardener + Resin</span><span class="card-tag">Bonds Metal</span></div>
+          <div class="card-footer"><span class="card-sizes">57 g</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <!-- ═══════════════ HARDWARE & PARTS ═══════════════ -->
+
+      <div class="product-card" data-category="hardware" onclick="openModal('6006100601')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-hardware">Gaskets</span>
+          <span class="card-ean">EAN 6006100601</span>
+          <span class="card-brand">Peista</span>
+          <img src="uploads/6006100601.jpg" alt="Rubb Cork Gasket Sheet" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Rubb Cork Gasket Sheet</div>
+          <div class="card-desc">High-grade rubber-cork composite gasket material for engines, gearboxes and pumps. Easy to cut and shape for custom fitment.</div>
+          <div class="card-tags"><span class="card-tag">Engines</span><span class="card-tag">Gearboxes</span><span class="card-tag">Easy to Cut</span></div>
+          <div class="card-footer"><span class="card-sizes">Rolls available</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="hardware" onclick="openModal('6006100602')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-hardware">Gaskets</span>
+          <span class="card-ean">EAN 6006100602</span>
+          <span class="card-brand">Peista</span>
+          <img src="uploads/6006100602.jpg" alt="Paper Gasket Sheet" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Paper Gasket Sheet — Oil Resistant</div>
+          <div class="card-desc">Oil-resistant jointing paper gasket material from England. Effective sealing for wide range of automotive and industrial applications.</div>
+          <div class="card-tags"><span class="card-tag">Oil Resistant</span><span class="card-tag">England Made</span><span class="card-tag">Easy to Shape</span></div>
+          <div class="card-footer"><span class="card-sizes">Rolls / sheets</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="hardware" onclick="openModal('6006100603')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-hardware">Repair Kit</span>
+          <span class="card-ean">EAN 6006100603</span>
+          <span class="card-brand">Peista</span>
+          <img src="uploads/6006100603.jpg" alt="Master Cylinder Repair Kit" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Clutch Master Cylinder Repair Kit CMM108</div>
+          <div class="card-desc">Complete clutch master cylinder repair kit (CMM108). All components included for restoring master cylinder to optimal operating condition.</div>
+          <div class="card-tags"><span class="card-tag">CMM108</span><span class="card-tag">Complete Kit</span><span class="card-tag">Clutch System</span></div>
+          <div class="card-footer"><span class="card-sizes">Full kit</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+      <!-- Prime-Bond Multi-Purpose Adhesives / Harare branch -->
+      <div class="product-card" data-category="adhesives" onclick="openModal('6006100502')">
+        <div class="card-image-wrap">
+          <span class="card-badge badge-adhesives">Adhesive</span>
+          <span class="card-ean">EAN 6006100502</span>
+          <span class="card-brand">Prime-Bond</span>
+          <img src="uploads/6006100502.jpg" alt="Prime-Bond Multi-Purpose Adhesives Harare" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Prime-Bond Multi-Purpose Adhesives</div>
+          <div class="card-desc">The strongest hold for the toughest material. Available at Peista Enterprises Harare — 21 &amp; 30 Kaguvi Street. Call +263 77 277 7188.</div>
+          <div class="card-tags"><span class="card-tag">Strongest Hold</span><span class="card-tag">Multi-Surface</span><span class="card-tag">Harare Branch</span></div>
+          <div class="card-footer"><span class="card-sizes">Various sizes</span><button class="btn-enquire">Enquire</button></div>
+        </div>
+      </div>
+
+    </div><!-- /grid -->
+  </div>
+</section>
+
+<!-- CONTACT STRIP -->
+<section class="contact-strip">
+  <div class="contact-inner">
+    <div>
+      <div class="contact-heading">Two Locations<br><em>Across Zimbabwe</em></div>
+    </div>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-info">
+          <strong>Bulawayo</strong>
+          <span>143 Lobengula St, Between 13th &amp; 14th Ave</span>
+          <span>077 887 1525 | 077 397 8735</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-info">
+          <strong>Harare</strong>
+          <span>21 &amp; 30 Kaguvi Street, Harare</span>
+          <span>+263 77 277 7188</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💬</div>
+        <div class="contact-info">
+          <strong>WhatsApp Available</strong>
+          <span>Order &amp; enquire via WhatsApp</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Peista Enterprises — Bulawayo &amp; Harare, Zimbabwe &nbsp;|&nbsp; <a href="tel:0778871525">077 887 1525</a> &nbsp;|&nbsp; Quality Products · Trusted Since 1964 · Driven by Excellence</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">Product Details</h2>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-img-wrap"><img id="modalImg" src="uploads/" alt=""></div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// EAN CODE → PRODUCT DESCRIPTION MAP
+// Format: EAN_CODE: "Brand — Description"
+// ═══════════════════════════════════════════════════════════════
+const EAN_MAP = {
+  '6006100101': 'Shield — Liquid Car Polish (Miraplate, 500ml)',
+  '6006100102': 'Shield — Sheen X-Treme Vinyl, Plastic & Rubber Spray (750ml)',
+  '6006100103': 'Shield — Sheen Multi-Purpose Spray 7 Fragrances (300ml)',
+  '6006100104': 'Prime-Bond — Dashboard Interior Protect Shine (300ml, 5 Fragrances)',
+  '6006100201': 'EcoCool — RTU Ready-To-Use Coolant (Pre-Mixed)',
+  '6006100202': 'FleetLine — CVT Automatic Transmission Fluid, Fully Synthetic (1L/5L)',
+  '6006100203': 'Blixem — Water-Based Engine & Workshop Degreaser (500ml/1L/5L)',
+  '6006100204': 'Viking — 2-Stroke Engine Oil API TC (200ml/500ml)',
+  '6006100205': 'Castrol — WB Wheel Bearing Grease NLGI 3 (500g)',
+  '6006100206': 'SABAC BrakeSafe — Hydraulic Brake & Clutch Fluid DOT 3 & DOT 4',
+  '6006100301': 'Best Partner — Premium Oil, Air & Fuel Filters + Brake Pads Range',
+  '6006100302': 'Best Partner — Air Filters, Fuel Filters & Brake Discs Range',
+  '6006100303': 'GUD — Z226 Premium Oil Filter (Since 1945)',
+  '6006100401': 'OSRAM — H4 (12V 60/55W) & H7 (12V 55W) Halogen Bulbs Original',
+  '6006100402': 'Peista — Auto Lamp Bulbs H41 12V / H45 24V / DG1034 / DG1073',
+  '6006100403': 'Lucas — TS121 Toggle Switch 3-Way Metal',
+  '6006100404': 'YC416 — Starter Button Metal (Chrome Finish)',
+  '6006100405': 'Afrisol — Resin Core Soldering Wire FLR.CS2 2mm×250g (SABS)',
+  '6006100406': 'Peista — Heavy Duty Brass Battery Terminals (Universal Fit)',
+  '6006100407': 'Peista — Adjustable Metal Battery Hold Down Clamps',
+  '6006100501': 'NASCA — Epoxy Steel Heavy-Duty Adhesive 4-Minute Cure (57g)',
+  '6006100502': 'Prime-Bond — Multi-Purpose Adhesives (Strongest Hold)',
+  '6006100601': 'Peista — Rubb Cork Gasket Sheet (High-Grade, Easy to Cut)',
+  '6006100602': 'Peista — Paper Gasket Sheet Oil-Resistant Jointing (England)',
+  '6006100603': 'Peista — Clutch Master Cylinder Repair Kit CMM108',
+};
+
+// ═══════════════════════════════════════════════════════════════
+// ORIGINAL FILENAME → EAN MAP  (for developer reference)
+// ═══════════════════════════════════════════════════════════════
+const FILENAME_TO_EAN = {
+  '6006100101.jpg':       '6006100101', // Shield Miraplate
+  '6006100102.jpg':   '6006100102', // Sheen X-Treme 750ml
+  '6006100103.jpg':   '6006100103', // Sheen Multi-Purpose 300ml
+  '6006100201.jpg':       '6006100201', // EcoCool Coolant
+  '6006100202.jpg':       '6006100202', // FleetLine CVT
+  '6006100203.jpg':       '6006100203', // Blixem Degreaser
+  '6006100204.jpg':       '6006100204', // Viking 2-Stroke
+  '6006100301.jpg':       '6006100301', // Best Partner Filters (1)
+  '6006100302.jpg':   '6006100302', // Best Partner Filters (2)
+  '6006100303a.jpg':       '6006100303', // GUD Filters (1)
+  '6006100303b.jpg':   '6006100303', // GUD Filters (2)
+  '6006100401a.jpg':   '6006100401', // OSRAM H4/H7 (1)
+  '6006100401b.jpg':   '6006100401', // OSRAM H4/H7 (2)
+  '6006100405a.jpg':   '6006100405', // Afrisol Solder (1)
+  '6006100405b.jpg':   '6006100405', // Afrisol Solder (2)
+  '6006100501a.jpg':       '6006100501', // NASCA Epoxy (1)
+  '6006100501b.jpg':   '6006100501', // NASCA Epoxy (2)
+  '6006100501c.jpg':   '6006100501', // NASCA Epoxy (3)
+  '6006100303c.jpg':   '6006100303', // GUD Filters (3)
+  '6006100205.jpg':       '6006100205', // Castrol WB Grease
+  '6006100406.jpg':       '6006100406', // Battery Terminals
+  '6006100502.jpg':   '6006100502', // Prime-Bond Adhesives (Harare)
+  '6006100104.jpg':   '6006100104', // Prime-Bond Dashboard Shine
+  '6006100407.jpg':       '6006100407', // Battery Hold Downs
+  '6006100601.jpg':   '6006100601', // Rubb Cork Gasket
+  '6006100402.jpg':       '6006100402', // Auto Lamp Bulbs
+  '6006100403.jpg':   '6006100403', // Lucas Toggle Switch TS121
+  '6006100404.jpg':   '6006100404', // Starter Button Chrome YC416
+  '6006100206.jpg':       '6006100206', // SABAC Brake Fluid
+  '6006100602.jpg':   '6006100602', // Paper Gasket
+  '6006100603.jpg':       '6006100603', // Master Cylinder Kit
+};
+
+// ═══════════════════════════════════════════════════════════════
+// PRODUCT DETAIL DATA (for modal)
+// ═══════════════════════════════════════════════════════════════
+const products = {
+  '6006100101': {
+    title: 'Shield Miraplate Liquid Car Polish',
+    img: '6006100101.jpg',
+    desc: 'Shield Miraplate is a premium liquid car polish from the trusted Shield brand (since 1964). Part of the AO Wax Series, it delivers a dazzling depth of colour and a brilliant, long-lasting shine on all paint surfaces.',
+    features: [
+      { title: 'High Gloss Finish', desc: 'Delivers a mirror-like, deep rich shine that makes paint pop.' },
+      { title: 'EasyGlide™ Non-Streak', desc: 'Wipes on and off effortlessly without leaving streaks or residue.' },
+      { title: 'UV Ray Protection', desc: 'Guards your paintwork against harmful UV rays that fade and oxidise colour.' },
+      { title: 'Removes Light Scratches & Swirls', desc: 'Gently polishes away minor surface defects to restore clarity.' },
+      { title: 'Safe on All Paint Surfaces', desc: 'Suitable for all automotive paint types including metallic and pearlescent finishes.' },
+    ],
+    sizes: '500 ml', brand: 'Shield', category: 'Car Care'
+  },
+  '6006100102': {
+    title: 'Shield Sheen X-Treme Vinyl, Plastic & Rubber Care',
+    img: '6006100102.jpg',
+    desc: 'Sheen X-Treme is a powerful aerosol that cleans, shines and protects all vinyl, plastic and rubber surfaces. Available in 750ml extra-value cans in multiple colours.',
+    features: [
+      { title: 'Cleans & Shines', desc: 'Restores that new-car look on dashboards, door panels, and tyres.' },
+      { title: 'Protects & Beautifies', desc: 'Creates a long-lasting protective layer that repels dust and grime.' },
+      { title: 'Removes Dirt & Grime', desc: 'Fast-acting powerful formula dissolves dirt and grease quickly.' },
+      { title: 'Multi-Surface', desc: 'Safe for use on vinyl, plastic and rubber throughout the vehicle.' },
+    ],
+    sizes: '750 ml (Extra Value)', brand: 'Shield', category: 'Car Care'
+  },
+  '6006100103': {
+    title: 'Shield Sheen Multi-Purpose Spray',
+    img: '6006100103.jpg',
+    desc: 'The classic Sheen spray in 7 unique fragrances. A staple in professional detailing across Southern Africa for over 50 years. Use on dashboards, bumpers, trims and tyres.',
+    features: [
+      { title: '7 Unique Fragrances', desc: 'Fresh Start, Cherry, Apple, Musk, Island Coconut, Nu-Car and more.' },
+      { title: 'Dashboard & Interior', desc: 'Conditions and shines all interior plastic and rubber surfaces.' },
+      { title: 'Bumpers & Trims', desc: 'Revives faded exterior rubber trims and bumper panels.' },
+      { title: 'Tyres', desc: 'Leaves a deep black, wet-look finish on tyres.' },
+    ],
+    sizes: '300 ml', brand: 'Shield', category: 'Car Care'
+  },
+  '6006100104': {
+    title: 'Prime-Bond Dashboard Interior Protect Shine',
+    img: '6006100104.jpg',
+    desc: 'Premium Car Care Series from Prime-Bond in 5 beautiful fragrances (Lemon, Strawberry, Ocean, Rose, Jasmine). Protects dashboards, tyres, leather seats and bumpers from UV and dust.',
+    features: [
+      { title: 'UV & Dust Protection', desc: 'Shields interior and exterior surfaces from UV damage and dust build-up.' },
+      { title: 'Long Lasting Shine', desc: 'Gives a brilliant, long-lasting gloss finish on all treated surfaces.' },
+      { title: 'Pleasant Fragrance', desc: '5 scents: Lemon, Strawberry, Ocean, Rose and Jasmine.' },
+      { title: 'Prevents Cracking & Fading', desc: 'Nourishes vinyl and rubber to prevent ageing and discoloration.' },
+      { title: 'Non-Greasy', desc: 'Easy to apply, leaves no oily residue — just a clean shine.' },
+    ],
+    sizes: '300 ml', brand: 'Prime-Bond', category: 'Car Care'
+  },
+  '6006100201': {
+    title: 'EcoCool RTU Ready-To-Use Coolant',
+    img: '6006100201.jpg',
+    desc: 'A high-quality pre-mixed ready-to-use coolant formulated for optimal engine protection and summer performance. No dilution required — just pour and go. Available in yellow, red and green.',
+    features: [
+      { title: 'Prevents Overheating', desc: 'Keeps the engine running at optimal temperature in the Zimbabwe heat.' },
+      { title: 'Corrosion Protection', desc: 'Protects aluminium and ferrous metal components in the cooling system.' },
+      { title: 'All Season Formula', desc: 'Reliable protection year-round in local climate conditions.' },
+      { title: 'Ready-To-Use', desc: 'No dilution or mixing required — just pour and go.' },
+    ],
+    sizes: 'Multiple sizes', brand: 'EcoCool', category: 'Engine & Fluids'
+  },
+  '6006100202': {
+    title: 'FleetLine CVT Automatic Transmission Fluid',
+    img: '6006100202.jpg',
+    desc: 'Fully synthetic, advanced-technology ATF for continuously variable transmission (CVT) gearboxes. ISO 9001:2015 certified. Covers Nissan, Toyota, Honda, Mitsubishi CVT gearboxes.',
+    features: [
+      { title: 'Improved Fuel Economy', desc: 'Optimised friction characteristics reduce drivetrain energy losses.' },
+      { title: 'Smoother Gear Changes', desc: 'Superior lubrication film ensures seamless power delivery.' },
+      { title: 'Anti-Shudder Technology', desc: 'Eliminates unwanted vibration and shudder at low speeds.' },
+      { title: 'High Torque Capacity', desc: 'Maintains integrity under high-load conditions.' },
+      { title: 'ISO 9001:2015 Certified', desc: 'Meets international quality management standards.' },
+    ],
+    sizes: '1L | 5L', brand: 'FleetLine', category: 'Transmission'
+  },
+  '6006100203': {
+    title: 'Blixem Water-Based Degreaser',
+    img: '6006100203.jpg',
+    desc: 'The workshop professional\'s first choice. Concentrated water-based degreaser manufactured by Peista Enterprises. No job too dirty.',
+    features: [
+      { title: 'Instantly Removes Grease & Oil', desc: 'Fast-acting formula penetrates hardened grease and oil deposits.' },
+      { title: 'Engines & Machine Parts', desc: 'Safe on engine surfaces when used as directed.' },
+      { title: 'Workshop Floors & Tools', desc: 'Cleans concrete floors, workbenches and hand tools.' },
+      { title: 'High-Pressure Compatible', desc: 'Can be used with pressure washing systems for deep cleaning.' },
+      { title: 'ISO 9001:2013 Certified', desc: 'Manufactured under internationally recognised quality standards.' },
+    ],
+    sizes: '500ml | 1 Litre | 5 Litres', brand: 'Blixem / Peista', category: 'Degreaser'
+  },
+  '6006100204': {
+    title: 'Viking 2-Stroke Engine Oil',
+    img: '6006100204.jpg',
+    desc: 'Formulated for high-performance two-stroke engines. Meets API TC specifications for motorcycles and portable power equipment.',
+    features: [
+      { title: 'Superior Wear Protection', desc: 'Reduces engine wear for extended service life.' },
+      { title: 'Cleaner Engine Performance', desc: 'Keeps combustion chambers and exhaust ports clean.' },
+      { title: 'Low Smoke Formula', desc: 'Better fuel-to-oil combustion produces less visible smoke.' },
+      { title: 'API TC Certified', desc: 'Meets international performance standards for 2-stroke engines.' },
+    ],
+    sizes: '200 ml | 500 ml', brand: 'Viking', category: 'Engine Oil'
+  },
+  '6006100205': {
+    title: 'Castrol WB Wheel Bearing Grease',
+    img: '6006100205.jpg',
+    desc: 'Castrol WB Grease is an NLGI 3 premium wheel bearing grease suitable for slow and high-speed bearings across automotive, industrial and agricultural applications.',
+    features: [
+      { title: 'Excellent Wear Protection', desc: 'Significantly extends bearing service life and reduces maintenance costs.' },
+      { title: 'Water Resistant', desc: 'Maintains lubrication integrity even in wet conditions.' },
+      { title: 'Wide Temperature Range', desc: 'Stable performance from cold starts to high operating temperatures.' },
+      { title: 'Multi-Purpose', desc: 'Automotive, commercial vehicles, industrial machinery and farm equipment.' },
+    ],
+    sizes: '500 g', brand: 'Castrol', category: 'Lubricants'
+  },
+  '6006100206': {
+    title: 'SABAC BrakeSafe Hydraulic Brake & Clutch Fluid',
+    img: '6006100206.jpg',
+    desc: 'South African Brake Fluid and Coolants (Pty) Ltd. Premium DOT 3 and DOT 4 hydraulic brake & clutch fluid available at wholesale prices. Designed to save and serve the automotive sector.',
+    features: [
+      { title: 'High Boiling Point', desc: 'Maintains effective braking performance even under heavy use conditions.' },
+      { title: 'Superior Corrosion Protection', desc: 'Prevents corrosion and extends brake system component life.' },
+      { title: 'Smooth & Responsive', desc: 'Ensures consistent and dependable braking response.' },
+      { title: 'DOT 3 & DOT 4', desc: 'Available in both DOT 3 and DOT 4 formulations for different vehicle requirements.' },
+      { title: 'Wholesale Available', desc: 'Competitive bulk pricing for garages and trade buyers.' },
+    ],
+    sizes: '100ml | 500ml | 5 Litre', brand: 'SABAC', category: 'Brake Fluids'
+  },
+  '6006100301': {
+    title: 'Best Partner Filter & Brake Range',
+    img: '6006100301.jpg',
+    desc: 'South African engineered Best Partner premium auto parts covering oil, air and fuel filters, brake pads, discs and wiper blades.',
+    features: [
+      { title: 'Oil Filters', desc: 'High-efficiency filtration protecting engines from particulate damage.' },
+      { title: 'Air Filters', desc: 'Ensures clean air intake for optimal combustion and fuel economy.' },
+      { title: 'Fuel Filters', desc: 'Protects fuel injection systems from debris and water contamination.' },
+      { title: 'Brake Pads & Discs', desc: 'Consistent, fade-resistant braking performance across all conditions.' },
+      { title: 'Wiper Blades', desc: 'Clear visibility in all weather conditions with streak-free wiping.' },
+    ],
+    sizes: 'Multiple vehicle fitments', brand: 'Best Partner', category: 'Filters & Brakes'
+  },
+  '6006100302': {
+    title: 'Best Partner Air & Fuel Filters',
+    img: '6006100302.jpg',
+    desc: 'High-filtration-efficiency filters trusted across Southern Africa. Engineered for longer engine life and superior protection. Premium quality, maximum performance.',
+    features: [
+      { title: 'Air Filters', desc: 'Precision-pleated media for high dust holding capacity.' },
+      { title: 'Fuel Filters', desc: 'Protects injectors and carburettors from fuel system contamination.' },
+      { title: 'Brake Discs', desc: 'Precision-machined for optimal contact and cooling.' },
+    ],
+    sizes: 'Wide range', brand: 'Best Partner', category: 'Filters & Brakes'
+  },
+  '6006100303': {
+    title: 'GUD Premium Oil Filters',
+    img: '6006100303a.jpg',
+    desc: 'GUD Filters has been protecting engines since 1945. The Z226 series is one of the most widely used oil filters in Southern Africa, covering Japanese, European and local vehicles.',
+    features: [
+      { title: 'Superior Engine Protection', desc: 'Captures contaminants before they damage engine bearings and components.' },
+      { title: 'High Filtration Efficiency', desc: 'Advanced media traps particles as small as 20 microns.' },
+      { title: 'Longer Engine Life', desc: 'Clean oil means less wear and lower long-term maintenance costs.' },
+      { title: 'Trusted Since 1945', desc: '80 years of proven performance and reliability.' },
+    ],
+    sizes: 'Multiple references', brand: 'GUD', category: 'Filters'
+  },
+  '6006100401': {
+    title: 'OSRAM H4 / H7 Halogen Bulbs — Original',
+    img: '6006100401a.jpg',
+    desc: '100% genuine OSRAM original spare part halogen bulbs. H4 (12V 60/55W) and H7 (12V 55W). Compatible with all H4 & H7 vehicles. Plug-and-play installation.',
+    features: [
+      { title: 'Bright Performance', desc: 'Clear, white halogen light for excellent road illumination.' },
+      { title: 'Long Life — Reliable & Durable', desc: 'Built to outlast generic alternatives with consistent lumen output.' },
+      { title: '100% Genuine OSRAM', desc: 'Original spare part quality, not an aftermarket copy.' },
+      { title: 'Perfect Fit', desc: 'Plug-and-play replacement designed for H4 and H7 lamp housings.' },
+      { title: 'High & Low Beam', desc: 'H4 dual-filament for both beams; H7 dedicated to a single beam.' },
+    ],
+    sizes: 'H4 (60/55W) | H7 (55W)', brand: 'OSRAM', category: 'Lighting'
+  },
+  '6006100402': {
+    title: 'Auto Lamp Bulbs — H41 / H45 / DG1034 / DG1073',
+    img: '6006100402.jpg',
+    desc: 'Highest quality auto lamp bulbs covering a wide range of 12V and 24V vehicle applications. Available in convenient blister packs of 10.',
+    features: [
+      { title: 'H41 12V', desc: 'Standard 12V automotive headlamp bulb for wide vehicle fitment.' },
+      { title: 'H45 24V', desc: '24V bulb for heavy commercial vehicles and trucks.' },
+      { title: 'DG1034', desc: 'Bayonet-base indicator and interior lamp bulb.' },
+      { title: 'DG1073', desc: 'Festoon/wedge base multi-purpose automotive lamp.' },
+    ],
+    sizes: 'Pack of 10', brand: 'Peista', category: 'Lighting'
+  },
+  '6006100403': {
+    title: 'Lucas TS121 Toggle Switch — 3 Way Metal',
+    img: '6006100403.jpg',
+    desc: 'OEM-grade Lucas TS121 high-quality metal toggle switch with 3-way function. Durable, reliable and easy to install. Trust Lucas quality.',
+    features: [
+      { title: 'High Quality Metal Construction', desc: 'Robust metal body for long-lasting performance.' },
+      { title: 'Durable & Reliable', desc: 'Rated for thousands of switching cycles without failure.' },
+      { title: '3-Way Function', desc: 'ON-OFF-ON functionality for versatile circuit control.' },
+      { title: 'Easy to Install', desc: 'Standard panel-mount fitting with threaded barrel.' },
+    ],
+    sizes: 'Each (TS121)', brand: 'Lucas', category: 'Electrical Switches'
+  },
+  '6006100404': {
+    title: 'Starter Button Metal — Chrome Finish (YC416)',
+    img: '6006100404.jpg',
+    desc: 'High-quality chrome finish push-button starter switch (YC416). Smooth operation, durable construction and long-lasting chrome plating.',
+    features: [
+      { title: 'High Quality Chrome Finish', desc: 'Polished chrome plating resists corrosion and looks premium.' },
+      { title: 'Durable & Long Lasting', desc: 'Heavy-duty contacts rated for reliable starting performance.' },
+      { title: 'Smooth Operation', desc: 'Low-resistance push action for effortless starting.' },
+    ],
+    sizes: 'Each (YC416)', brand: 'YC416', category: 'Electrical Switches'
+  },
+  '6006100405': {
+    title: 'Afrisol Resin Core Soldering Wire 250g',
+    img: '6006100405a.jpg',
+    desc: 'SABS-approved Afrisol FLR.CS2 resin core solder wire. 2mm diameter, 250g per reel. Professional choice for electrical, electronics and automotive wiring work.',
+    features: [
+      { title: 'Strong & Durable Joints', desc: 'Creates reliable electrical and mechanical bonds that last.' },
+      { title: 'Resin Core — No Extra Flux', desc: 'Built-in flux core cleans the surface as you solder, saving time.' },
+      { title: 'SABS Approved', desc: 'Meets South African Bureau of Standards quality requirements.' },
+      { title: 'Smooth Flow', desc: 'Consistent melt and flow for a clean, professional finish.' },
+      { title: 'Electrical & Electronics Use', desc: 'Ideal for PCB work, wiring looms, panels and general electrical repairs.' },
+    ],
+    sizes: '2mm × 250g', brand: 'Afrisol', category: 'Electrical'
+  },
+  '6006100406': {
+    title: 'Heavy Duty Battery Terminals',
+    img: '6006100406.jpg',
+    desc: 'Cast brass/bronze heavy-duty battery terminals for maximum strength and excellent electrical conductivity. Universal fit for most 12V and 24V battery types.',
+    features: [
+      { title: 'Heavy Duty Construction', desc: 'Cast brass/bronze for maximum strength and long service life.' },
+      { title: 'Excellent Conductivity', desc: 'Ensures efficient power transfer and reliable starting performance.' },
+      { title: 'Universal Fit', desc: 'Compatible with most 12V and 24V battery types and post sizes.' },
+    ],
+    sizes: 'Per pair / each', brand: 'Peista', category: 'Electrical Hardware'
+  },
+  '6006100407': {
+    title: 'Adjustable Battery Hold Downs',
+    img: '6006100407.jpg',
+    desc: 'Quality adjustable metal battery hold-down clamps. Keeps your battery firmly secured in the battery tray, mile after mile. Designed for a wide range of vehicle battery sizes.',
+    features: [
+      { title: 'Strong & Durable', desc: 'High-quality metal construction for maximum battery security.' },
+      { title: 'Perfect Fit', desc: 'Designed for a wide range of vehicles and battery tray configurations.' },
+      { title: 'Reliable Performance', desc: 'Keeps battery firmly in place to prevent movement and connection loss.' },
+    ],
+    sizes: 'Each', brand: 'Peista', category: 'Electrical Hardware'
+  },
+  '6006100501': {
+    title: 'NASCA Epoxy Steel Heavy-Duty Adhesive',
+    img: '6006100501a.jpg',
+    desc: 'NASCA Epoxy Steel is a premium two-part (hardener + resin) adhesive with a 4-minute working time. Industrial-strength bonding for plastic, ceramic, metal, wood, tile and PVC.',
+    features: [
+      { title: '4-Minute Fast Curing', desc: 'Minimal wait time for fast-paced repair and assembly work.' },
+      { title: 'Bonds 6+ Materials', desc: 'Plastic, ceramic, metal, wood, tile and PVC in one product.' },
+      { title: 'Strong, Durable & Reliable', desc: 'Structural-grade bond that withstands vibration and stress.' },
+      { title: 'Multi-Purpose', desc: 'Industrial, automotive, and household applications.' },
+      { title: 'Premium Adhesion Certified', desc: 'Performance adhesion seal for consistent, repeatable results.' },
+    ],
+    sizes: '57g (2 × 28.35g tubes)', brand: 'NASCA', category: 'Adhesives'
+  },
+  '6006100502': {
+    title: 'Prime-Bond Multi-Purpose Adhesives',
+    img: '6006100502.jpg',
+    desc: 'The strongest hold for the toughest material. Prime-Bond multi-purpose adhesives are available at Peista Enterprises Harare branch, 21 & 30 Kaguvi Street.',
+    features: [
+      { title: 'Strongest Hold', desc: 'Engineered for the toughest bonding applications and materials.' },
+      { title: 'Multi-Surface', desc: 'Bonds a wide variety of materials including rubber, plastic, leather and fabric.' },
+      { title: 'Available in Harare', desc: 'Visit our Harare branch at 21 & 30 Kaguvi Street or call +263 77 277 7188.' },
+    ],
+    sizes: 'Various sizes', brand: 'Prime-Bond', category: 'Adhesives'
+  },
+  '6006100601': {
+    title: 'Rubb Cork Gasket Sheet',
+    img: '6006100601.jpg',
+    desc: 'High-grade rubber-cork composite gasket sheet material for reliable sealing of engines, gearboxes, pumps and more. Flexible and easy to cut to any custom shape.',
+    features: [
+      { title: 'Excellent Sealing', desc: 'Provides a reliable seal for engines, gearboxes and pumps.' },
+      { title: 'Durable & Resilient', desc: 'Made from high-grade rubber-cork composite for long-lasting performance.' },
+      { title: 'Easy to Cut & Fit', desc: 'Flexible material enables easy installation and custom shapes.' },
+    ],
+    sizes: 'Rolls available', brand: 'Peista', category: 'Gaskets & Seals'
+  },
+  '6006100602': {
+    title: 'Paper Gasket Sheet — Oil Resistant (Explo)',
+    img: '6006100602.jpg',
+    desc: 'Oil-resistant jointing paper gasket material (Explo brand, made in England). Ref RO9152. Effective sealing for a wide range of automotive and industrial applications.',
+    features: [
+      { title: 'Effective Sealing', desc: 'Provides a strong and reliable oil-resistant seal.' },
+      { title: 'Premium Quality', desc: 'High-quality English-made gasket paper for durability and performance.' },
+      { title: 'Easy to Cut & Shape', desc: 'Flexible — easy to cut to fit a wide range of applications.' },
+    ],
+    sizes: 'Rolls / sheets', brand: 'Explo (England)', category: 'Gaskets & Seals'
+  },
+  '6006100603': {
+    title: 'Clutch Master Cylinder Repair Kit CMM108',
+    img: '6006100603.jpg',
+    desc: 'Complete clutch master cylinder repair kit (CMM108 / 04879). Everything you need to restore your master cylinder to optimal condition. High-quality components for durability and long-lasting performance.',
+    features: [
+      { title: 'Complete Repair Kit', desc: 'All components included to fully recondition the master cylinder.' },
+      { title: 'Premium Quality', desc: 'High-quality seals and components for durability.' },
+      { title: 'Perfect Fit', desc: 'Engineered for a precise fit and reliable operation.' },
+    ],
+    sizes: 'Full kit (CMM108)', brand: 'Peista', category: 'Brake & Clutch'
+  },
+};
+
+// ═══════════════════════════════════════════════════════════════
+// UI FUNCTIONS
+// ═══════════════════════════════════════════════════════════════
+function lookupEAN(val) {
+  const clean = val.trim().replace(/\s/g, '');
+  const result = document.getElementById('eanResult');
+  if (clean.length < 6) { result.textContent = ''; return; }
+  const desc = EAN_MAP[clean];
+  result.textContent = desc ? '✓ ' + desc : clean.length >= 10 ? '✗ EAN not found' : '';
+}
+
+function openModal(ean) {
+  const p = products[ean];
+  if (!p) return;
+  document.getElementById('modalTitle').textContent = p.title;
+  document.getElementById('modalImg').src = "uploads/" + p.img;
+  document.getElementById('modalImg').alt = p.title;
+
+  let html = `<p style="color:var(--muted);font-size:14px;margin-bottom:16px">${p.desc}</p>`;
+  html += `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">`;
+  html += `<span style="padding:4px 12px;border-radius:4px;background:rgba(240,180,41,0.12);border:1px solid rgba(240,180,41,0.3);color:var(--gold);font-size:12px">${p.brand}</span>`;
+  html += `<span style="padding:4px 12px;border-radius:4px;background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--muted);font-size:12px">${p.category}</span>`;
+  html += `<span style="padding:4px 12px;border-radius:4px;background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--muted);font-size:12px">${p.sizes}</span>`;
+  html += `<span style="padding:4px 12px;border-radius:4px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);color:#93c5fd;font-size:11px;font-family:monospace">EAN: ${ean}</span>`;
+  html += `</div>`;
+  html += `<div class="modal-features"><h3>Key Features</h3><div class="feature-list">`;
+  p.features.forEach(f => {
+    html += `<div class="feature-item"><div class="feature-dot"></div><div><strong>${f.title}</strong><p>${f.desc}</p></div></div>`;
+  });
+  html += `</div></div>`;
+  html += `<div style="margin-top:20px;padding:16px;background:rgba(240,180,41,0.06);border:1px solid rgba(240,180,41,0.2);border-radius:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">`;
+  html += `<div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px">Enquire About This Product</div><div style="font-size:13px;color:var(--muted);margin-top:2px">Call or WhatsApp Peista Enterprises</div></div>`;
+  html += `<a href="tel:0778871525" style="padding:10px 20px;background:var(--gold);color:#000;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none">📞 077 887 1525</a>`;
+  html += `</div>`;
+
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) { if (e.target === document.getElementById('modalOverlay')) closeModalDirect(); }
+function closeModalDirect() { document.getElementById('modalOverlay').classList.remove('open'); document.body.style.overflow = ''; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('.product-card');
+  let visible = 0;
+  cards.forEach(card => {
+    const match = cat === 'all' || card.dataset.category === cat;
+    card.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+  document.getElementById('product-count').textContent = `${visible} Product${visible !== 1 ? 's' : ''} Available`;
+}
+
+let navOpen = false;
+function toggleNav() {
+  navOpen = !navOpen;
+  const nav = document.querySelector('nav');
+  if (navOpen) {
+    nav.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:rgba(10,10,12,0.97);padding:12px;border-bottom:1px solid #2a2a38;z-index:99';
+  } else {
+    nav.style.cssText = 'display:none';
+  }
+}
+</script>
+</body>
+</html>
