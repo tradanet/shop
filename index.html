@@ -119,6 +119,39 @@
   .feature-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; margin-top: 6px; }
   .feature-item p { font-size: 13px; color: var(--muted); }
   .feature-item strong { color: var(--white); display: block; font-size: 14px; }
+  /* ── COMMENTS SECTION ──────────────────────────────────── */
+  .comments-section { margin-top: 24px; border-top: 1px solid var(--border); padding-top: 20px; }
+  .comments-section h3 { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .comments-section h3 .comment-count { background: rgba(240,180,41,0.15); border: 1px solid rgba(240,180,41,0.3); color: var(--gold); font-size: 10px; padding: 1px 7px; border-radius: 10px; font-weight: 600; }
+  .comment-editor { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .comment-author-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .comment-phone-input { width: 140px; flex-shrink: 0; }
+  .comment-meta-phone { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .comment-input { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 13px; outline: none; transition: var(--transition); width: 100%; }
+  .comment-input:focus { border-color: var(--gold); background: rgba(255,255,255,0.07); }
+  .comment-input::placeholder { color: var(--muted); }
+  .comment-author-input { flex: 1; min-width: 0; }
+  textarea.comment-input { resize: vertical; min-height: 80px; line-height: 1.5; }
+  .comment-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .btn-save-comment { padding: 8px 20px; border-radius: 7px; background: var(--gold); color: var(--black); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition); }
+  .btn-save-comment:hover { background: #ffc947; transform: translateY(-1px); }
+  .btn-save-comment:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; transform: none; }
+  .comment-save-msg { font-size: 12px; color: #4ade80; opacity: 0; transition: opacity 0.4s ease; }
+  .comment-save-msg.show { opacity: 1; }
+  .comments-list { display: flex; flex-direction: column; gap: 10px; max-height: 320px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border) transparent; padding-right: 4px; }
+  .comment-item { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; position: relative; }
+  .comment-item:hover { border-color: rgba(255,255,255,0.12); }
+  .comment-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
+  .comment-author { font-size: 12px; font-weight: 600; color: var(--gold); }
+  .comment-time { font-size: 11px; color: var(--muted); font-family: monospace; }
+  .comment-text { font-size: 13px; color: var(--white); line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+  .btn-delete-comment { position: absolute; top: 8px; right: 8px; background: none; border: none; color: var(--muted); font-size: 14px; cursor: pointer; padding: 2px 5px; border-radius: 4px; line-height: 1; transition: var(--transition); opacity: 0; }
+  .comment-item:hover .btn-delete-comment { opacity: 1; }
+  .btn-delete-comment:hover { color: var(--red); background: rgba(230,57,70,0.1); }
+  .comments-empty { font-size: 13px; color: var(--muted); font-style: italic; text-align: center; padding: 16px 0; }
+  .btn-export-comments { padding: 6px 14px; border-radius: 6px; background: transparent; border: 1px solid var(--border); color: var(--muted); font-size: 11px; cursor: pointer; transition: var(--transition); letter-spacing: 0.05em; margin-left: auto; }
+  .btn-export-comments:hover { border-color: var(--gold); color: var(--gold); }
+
   @media (max-width: 768px) {
     nav { display: none; }
     .hamburger { display: flex; }
@@ -1061,9 +1094,112 @@ function lookupEAN(val) {
   result.textContent = desc ? '✓ ' + desc : clean.length >= 10 ? '✗ EAN not found' : '';
 }
 
+// ═══════════════════════════════════════════════════════════════
+// COMMENTS — localStorage persistence
+// Key: "peista_comments_{ean}"  |  Value: JSON array of comment objects
+// Comment shape: { id, author, text, ts }
+// ═══════════════════════════════════════════════════════════════
+
+function commentsKey(ean) { return 'peista_comments_' + ean; }
+
+function loadComments(ean) {
+  try { return JSON.parse(localStorage.getItem(commentsKey(ean)) || '[]'); }
+  catch { return []; }
+}
+
+function saveComments(ean, comments) {
+  localStorage.setItem(commentsKey(ean), JSON.stringify(comments));
+}
+
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function formatTs(isoStr) {
+  const d = new Date(isoStr);
+  const date = d.toLocaleDateString('en-ZW', { day:'2-digit', month:'short', year:'numeric' });
+  const time = d.toLocaleTimeString('en-ZW', { hour:'2-digit', minute:'2-digit', hour12: false });
+  return `${date} ${time}`;
+}
+
+function renderComments(ean) {
+  const comments = loadComments(ean);
+  const list  = document.getElementById('commentsList');
+  const count = document.getElementById('commentCount');
+  if (!list) return;
+  count.textContent = comments.length;
+  if (comments.length === 0) {
+    list.innerHTML = '<div class="comments-empty">No notes yet — add the first one below.</div>';
+    return;
+  }
+  list.innerHTML = [...comments].reverse().map(c => `
+    <div class="comment-item" data-id="${c.id}">
+      <button class="btn-delete-comment" title="Delete note"
+              onclick="deleteComment('${ean}','${c.id}')">✕</button>
+      <div class="comment-meta">
+        <span class="comment-author">${escHtml(c.author || 'Anonymous')}</span>
+        <span class="comment-time">${formatTs(c.ts)}</span>
+      </div>
+      ${c.phone ? `<div class="comment-meta-phone">📱 ${escHtml(c.phone)}</div>` : ''}
+      <div class="comment-text">${escHtml(c.text)}</div>
+    </div>
+  `).join('');
+}
+
+function addComment(ean) {
+  const authorEl = document.getElementById('commentAuthor');
+  const phoneEl  = document.getElementById('commentPhone');
+  const textEl   = document.getElementById('commentText');
+  const msgEl    = document.getElementById('commentSaveMsg');
+  const text     = (textEl.value || '').trim();
+  if (!text) return;
+  const comments = loadComments(ean);
+  comments.push({
+    id:     Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+    author: (authorEl.value || '').trim() || 'Anonymous',
+    phone:  (phoneEl.value  || '').trim(),   // stored but not exported
+    text,
+    ts:     new Date().toISOString(),
+  });
+  saveComments(ean, comments);
+  textEl.value = '';
+  document.getElementById('btnSaveComment').disabled = true;
+  renderComments(ean);
+  msgEl.classList.add('show');
+  setTimeout(() => msgEl.classList.remove('show'), 2000);
+}
+
+function deleteComment(ean, id) {
+  if (!confirm('Delete this note?')) return;
+  saveComments(ean, loadComments(ean).filter(c => c.id !== id));
+  renderComments(ean);
+}
+
+function exportComments(ean, productTitle) {
+  const comments = loadComments(ean);
+  if (!comments.length) { alert('No notes to export for this product.'); return; }
+  const lines = [
+    'Peista Enterprises — Product Notes',
+    `Product : ${productTitle}`,
+    `EAN     : ${ean}`,
+    `Exported: ${new Date().toLocaleString('en-ZW')}`,
+    '─'.repeat(60), '',
+    ...comments.map(c => `[${formatTs(c.ts)}] ${c.author}\n${c.text}\n`)
+  ];
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `peista-notes-${ean}-${new Date().toISOString().slice(0,10)}.txt`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
 function openModal(ean) {
   const p = products[ean];
   if (!p) return;
+
   document.getElementById('modalTitle').textContent = p.title;
   document.getElementById('modalImg').src = "uploads/" + p.img;
   document.getElementById('modalImg').alt = p.title;
@@ -1075,19 +1211,72 @@ function openModal(ean) {
   html += `<span style="padding:4px 12px;border-radius:4px;background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--muted);font-size:12px">${p.sizes}</span>`;
   html += `<span style="padding:4px 12px;border-radius:4px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);color:#93c5fd;font-size:11px;font-family:monospace">EAN: ${ean}</span>`;
   html += `</div>`;
+
   html += `<div class="modal-features"><h3>Key Features</h3><div class="feature-list">`;
   p.features.forEach(f => {
     html += `<div class="feature-item"><div class="feature-dot"></div><div><strong>${f.title}</strong><p>${f.desc}</p></div></div>`;
   });
   html += `</div></div>`;
+
+  // Enquire bar
   html += `<div style="margin-top:20px;padding:16px;background:rgba(240,180,41,0.06);border:1px solid rgba(240,180,41,0.2);border-radius:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">`;
   html += `<div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px">Enquire About This Product</div><div style="font-size:13px;color:var(--muted);margin-top:2px">Call or WhatsApp Peista Enterprises</div></div>`;
   html += `<a href="tel:0778871525" style="padding:10px 20px;background:var(--gold);color:#000;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none">📞 077 887 1525</a>`;
   html += `</div>`;
 
+  // ── Comments / Notes section ─────────────────────────────
+  const safeTitle = p.title.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+  html += `
+  <div class="comments-section">
+    <h3>
+      📝 Product Notes
+      <span class="comment-count" id="commentCount">0</span>
+      <button class="btn-export-comments"
+              onclick="exportComments('${ean}','${safeTitle}')">⬇ Export .txt</button>
+    </h3>
+
+    <div class="comments-list" id="commentsList">
+      <div class="comments-empty">Loading…</div>
+    </div>
+
+    <div class="comment-editor" style="margin-top:14px">
+      <div class="comment-author-row">
+        <input id="commentAuthor"
+               class="comment-input comment-author-input"
+               type="text"
+               placeholder="Your name (optional)"
+               maxlength="60">
+        <input id="commentPhone"
+               class="comment-input comment-phone-input"
+               type="tel"
+               placeholder="Mobile (optional)"
+               maxlength="20">
+      </div>
+      <textarea id="commentText"
+                class="comment-input"
+                placeholder="Add a note — stock level, price query, customer request…"
+                maxlength="1000"
+                oninput="document.getElementById('btnSaveComment').disabled=!this.value.trim()"></textarea>
+      <div class="comment-actions">
+        <span class="comment-save-msg" id="commentSaveMsg">✓ Note saved</span>
+        <button id="btnSaveComment"
+                class="btn-save-comment"
+                disabled
+                onclick="addComment('${ean}')">Save Note</button>
+      </div>
+    </div>
+  </div>`;
+
   document.getElementById('modalContent').innerHTML = html;
   document.getElementById('modalOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
+
+  renderComments(ean);
+
+  // Ctrl/Cmd+Enter to save
+  document.getElementById('commentText').addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') addComment(ean);
+  });
 }
 
 function closeModal(e) { if (e.target === document.getElementById('modalOverlay')) closeModalDirect(); }
